@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مدیریت محتوا | پنل مدیریت خودرویار</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="m3.css"><link rel="stylesheet" href="admin.css"></head>
+<body data-title="مدیریت محتوا"><main class="a-main" id="main"></main><script src="shared.js"></script><script src="admin.js"></script><script>
+var m=document.getElementById('main'),RAW=[{id:'b1',t:'بنر اصلی صفحه‌ی اصلی',h:'خودروی بعدی‌ات را با خیال راحت انتخاب کن',b:'همه‌ی خودروهای نمایشگاه کارشناسی شده‌اند.',on:true},{id:'b2',t:'بنر پیشنهادهای ویژه',h:'پیشنهادهای ویژه‌ی این هفته',b:'خودروهای منتخب کارشناسان با قیمت شفاف.',on:true},{id:'p1',t:'متن صفحه‌ی درباره ما',h:'درباره‌ی خودرویار',b:'نمایشگاهی که خرید خودرو را شفاف و بی‌دغدغه می‌کند.',on:true},{id:'p2',t:'متن صفحه‌ی تماس با ما',h:'تماس با ما',b:'سؤال یا پیشنهادی داری؟ برایمان بنویس.',on:false}],cur='b1';
+function draw(){var T=A.rows('ct',RAW),c=T.filter(function(x){return x.id===cur})[0];
+m.innerHTML='<div class="a-split"><section class="a-card"><h2>بنرها و متن صفحه‌ها</h2><div class="clist">'+T.map(function(x){return'<div class="citem'+(x.id===cur?' on':'')+'" data-id="'+x.id+'" tabindex="0" role="button"><span><b>'+x.t+'</b><br><small>'+(x.on?'منتشرشده':'پنهان')+'</small></span><span class="sw"><input type="checkbox" role="switch" data-sw="'+x.id+'"'+(x.on?' checked':'')+' aria-label="نمایش در سایت"><span></span></span></div>'}).join('')+'</div></section>'+
+'<form class="a-card" id="ef"><h2>ویرایش: '+c.t+'</h2><div class="a-stack">'+A.inp('h','عنوان',c.h)+A.ta('b','متن',c.b)+'<div class="dact" style="margin:0"><button type="button" class="btn secondary" id="pv">پیش‌نمایش</button><button class="btn" type="submit">ذخیره و انتشار</button></div></div></form></div>'}
+m.addEventListener('click',function(e){var s=e.target.closest('[data-sw]');if(s){A.patch('ct',s.dataset.sw,{on:s.checked});A.toast(s.checked?'در سایت نمایش داده می‌شود.':'از سایت پنهان شد.');e.stopPropagation();draw();return}
+var i=e.target.closest('[data-id]');if(i){cur=i.dataset.id;draw();return}
+if(e.target.id==='pv'){A.dlg('پیش‌نمایش','<div class="prev"><h3>'+A.esc(document.getElementById('h').value)+'</h3><p>'+A.esc(document.getElementById('b').value)+'</p></div>')}});
+m.addEventListener('submit',function(e){e.preventDefault();A.patch('ct',cur,{h:document.getElementById('h').value,b:document.getElementById('b').value});A.toast('محتوا ذخیره و منتشر شد.');draw()});
+draw();
+</script></body></html>

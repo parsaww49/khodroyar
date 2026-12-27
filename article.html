@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مقاله | خودرویار</title><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="m3.css"></head>
+<body data-page="blog"><div id="app-header"></div><main class="container" id="m"></main><div id="app-footer"></div><script src="shared.js"></script><script>var slug=new URLSearchParams(location.search).get('slug'),a=ARTS.get().filter(function(x){return x.slug===slug&&x.status==='pub'})[0],m=document.getElementById('m');
+var es=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')};
+function meta(n,c,prop){var q=prop?'meta[property="'+n+'"]':'meta[name="'+n+'"]',e=document.querySelector(q);if(!e){e=document.createElement('meta');e.setAttribute(prop?'property':'name',n);document.head.appendChild(e)}e.setAttribute('content',c)}
+if(!a){document.title='مقاله پیدا نشد | خودرویار';meta('robots','noindex');m.innerHTML='<section class="state"><h1>مقاله پیدا نشد</h1><p>این مقاله وجود ندارد یا هنوز منتشر نشده است.</p><div class="actions"><a class="btn" href="blog.html">همه‌ی مقاله‌ها</a></div></section>'}
+else{
+var base=(ST.siteUrl||(location.origin+location.pathname.replace(/[^\/]*$/,''))).replace(/\/?$/,'/'),url=a.canonical||base+'article.html?slug='+encodeURIComponent(a.slug),title=a.metaTitle||a.title,desc=a.metaDesc||a.excerpt;
+document.title=title+' | خودرویار';meta('description',desc);
+var c=document.querySelector('link[rel=canonical]');if(!c){c=document.createElement('link');c.rel='canonical';document.head.appendChild(c)}c.href=url;
+meta('og:title',title,1);meta('og:description',desc,1);meta('og:type','article',1);meta('og:url',url,1);if(a.ogImage)meta('og:image',/^https?:/.test(a.ogImage)?a.ogImage:base+a.ogImage,1);
+var ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:a.title,description:desc,datePublished:a.date,author:{'@type':'Person',name:a.author||'خودرویار'},mainEntityOfPage:url}).replace(/</g,'\\u003c');document.head.appendChild(ld);
+var rel=ARTS.get().filter(function(x){return x.status==='pub'&&x.slug!==a.slug}).slice(0,3);
+m.innerHTML='<article><div class="pagehead" style="max-width:760px;margin-inline:auto"><div class="crumb"><a href="index.html">خانه</a> / <a href="blog.html">مقاله‌ها</a> / '+es(a.category)+'</div><h1>'+es(a.title)+'</h1><p>'+es(a.author||'خودرویار')+' · '+new Date(a.date).toLocaleDateString('fa-IR')+'</p></div>'+
+'<div class="art art-hero tone-'+a.tone+'" role="img" aria-label="'+es(a.heroAlt||a.title)+'">'+CAR_SVG.replace('<svg','<svg style="--c:#b5242e"')+'</div><div class="prose">'+mdRender(a.body)+'</div></article>'+
+'<div class="adslot" data-ad="blog" hidden></div>'+(rel.length?'<section class="section"><div class="section-head"><h2>مقاله‌های بیشتر</h2></div><div class="posts">'+rel.map(function(r){return'<a class="post" href="article.html?slug='+encodeURIComponent(r.slug)+'"><div class="art tone-'+r.tone+'">'+CAR_SVG.replace('<svg','<svg style="--c:#b5242e"')+'</div><div><small>'+es(r.category)+'</small><h3>'+es(r.title)+'</h3></div></a>'}).join('')+'</div></section>':'');
+renderAds()}</script></body></html>

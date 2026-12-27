@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>بررسی درخواست فروش | پنل مدیریت خودرویار</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="m3.css"><link rel="stylesheet" href="admin.css"></head>
+<body data-title="بررسی درخواست فروش"><main class="a-main" id="main"></main><script src="shared.js"></script><script src="admin.js"></script><script>
+var m=document.getElementById('main'),id=A.q('id');
+function cur(){return A.reqs().filter(function(x){return x.id==id})[0]||A.reqs()[0]}
+function draw(){var r=cur(),docs=['نمای جلو','نمای عقب','داخل کابین','کارت خودرو','سند مالکیت','کارت ملی مالک'];
+m.innerHTML='<div class="a-two"><div class="a-stack">'+
+'<section class="a-card"><h2>اطلاعات مالک</h2><dl class="kv"><div><dt>نام</dt><dd>'+r.owner+'</dd></div><div><dt>موبایل</dt><dd dir="ltr">'+r.phone+'</dd></div><div><dt>تاریخ ثبت</dt><dd>'+r.date+'</dd></div></dl></section>'+
+'<section class="a-card"><h2>اطلاعات خودرو</h2><dl class="kv"><div><dt>خودرو</dt><dd>'+r.car+'</dd></div><div><dt>سال تولید</dt><dd>'+fd(r.year)+'</dd></div><div><dt>کارکرد</dt><dd>'+fa(r.km)+' کیلومتر</dd></div><div><dt>قیمت پیشنهادی</dt><dd>'+fa(r.ask)+' تومان</dd></div>'+(r.color?'<div><dt>رنگ</dt><dd>'+A.esc(r.color)+'</dd></div>':'')+(r.fuel?'<div><dt>سوخت</dt><dd>'+A.esc(r.fuel)+'</dd></div>':'')+(r.gear?'<div><dt>گیربکس</dt><dd>'+A.esc(r.gear)+'</dd></div>':'')+(r.desc?'<div><dt>توضیحات مالک</dt><dd>'+A.esc(r.desc)+'</dd></div>':'')+'</dl></section>'+
+'<section class="a-card"><h2>تصاویر و مدارک</h2><div class="docs">'+docs.map(function(d,i){return'<label class="doc"><span class="thumb">'+ic(i<3?'image':'doc')+'</span><span>'+d+'</span><span><input type="checkbox"'+(r.st==='ok'?' checked':'')+'> تأیید شد</span></label>'}).join('')+'</div></section></div>'+
+'<aside class="a-card a-stick"><h2>نتیجه‌ی بررسی</h2><p>وضعیت فعلی: '+A.sb(A.RS,r.st)+'</p>'+(r.note?'<p class="mt">یادداشت ثبت‌شده: '+A.esc(r.note)+'</p>':'')+'<div class="stack" style="display:grid;gap:8px"><button class="btn" id="ap">تأیید و ساخت پیش‌نویس آگهی</button><button class="btn tonal" id="fx">درخواست اصلاح</button><button class="btn secondary danger" id="rj">رد درخواست</button></div></aside></div>';
+document.getElementById('ap').onclick=function(){A.patch('rq',r.id,{st:'ok'});A.toast('درخواست تأیید شد. پیش‌نویس آگهی ساخته می‌شود.');setTimeout(function(){location.href='admin-listing-edit.html?from='+r.id},700)};
+document.getElementById('fx').onclick=function(){A.dlg('درخواست اصلاح',A.ta('nt','توضیحات اصلاحی','','مثلاً تصویر کارت خودرو واضح نیست'),'ارسال برای کاربر',function(dl){A.patch('rq',r.id,{st:'fix',note:A.g(dl,'nt')});A.toast('درخواست اصلاح برای کاربر ارسال شد. پس از دریافت اطلاعات جدید دوباره بررسی می‌کنی.');draw()})};
+document.getElementById('rj').onclick=function(){A.dlg('رد درخواست',A.sel('rs','دلیل رد',['مدارک ناقص یا نامعتبر','قیمت غیرواقعی','خودروی خارج از شرایط نمایشگاه','سایر'])+A.ta('nt','توضیحات برای کاربر','',''),'ثبت و اطلاع‌رسانی',function(dl){A.patch('rq',r.id,{st:'rej',note:A.g(dl,'rs')+'. '+A.g(dl,'nt')});A.toast('دلیل رد ثبت شد و به کاربر اطلاع داده شد.');setTimeout(function(){location.href='admin-dashboard.html'},900)})};}
+draw();
+</script></body></html>

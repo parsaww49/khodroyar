@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>نوبت‌های بازدید | پنل مدیریت خودرویار</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="m3.css"><link rel="stylesheet" href="admin.css"></head>
+<body data-title="نوبت‌های بازدید"><main class="a-main" id="main"></main><script src="shared.js"></script><script src="admin.js"></script><script>
+var m=document.getElementById('main');m.innerHTML='<div id="l"></div>';
+function reason(r,d,t){A.dlg(t,A.sel('rs','دلیل',['درخواست مشتری','عدم هماهنگی زمان','خودرو فروخته شد','سایر']),'ثبت و اطلاع‌رسانی',function(){A.patch('ap',r.id,{st:'no'});A.toast('دلیل ثبت شد و به مشتری اطلاع داده شد.');d()})}
+A.list({el:document.getElementById('l'),chips:[['','همه'],['pend','در انتظار'],['ok','تأییدشده'],['done','انجام‌شده'],['no','لغو']],key:function(r){return r.st},chips2:[['','همه نوع‌ها'],['visit','بازدید'],['inspection','کارشناسی فنی']],key2:function(r){return r.kind||'visit'},rows:A.apts,search:function(r){return r.cust+r.phone+r.car},
+cols:[['مشتری',function(r){return'<b>'+r.cust+'</b><br><span class="mt" dir="ltr">'+r.phone+'</span>'}],['نوع',function(r){return A.sb({v:['بازدید','info'],i:['کارشناسی فنی','ok']},r.kind==='inspection'?'i':'v')}],['خودرو',function(r){return r.car}],['زمان',function(r){return r.day+'، '+r.time}],['وضعیت',function(r){return A.sb(A.AS,r.st)}]],
+acts:function(r){var a=[];if(r.details)a.push(['جزئیات',function(r){A.showDetails(r)}]);
+if(r.st==='pend'||r.st==='re')a.push(['تأیید',function(r,d){A.patch('ap',r.id,{st:'ok'});A.toast('نوبت تأیید شد و پیامک اطلاع‌رسانی ارسال شد.');d()}]);
+if(r.st==='pend'||r.st==='ok')a.push(['تغییر زمان',function(r,d){A.dlg('پیشنهاد زمان جدید',A.sel('dy','روز',A.DAYS)+A.sel('tm','ساعت',A.TIMES),'ارسال پیشنهاد',function(dl){A.patch('ap',r.id,{st:'re',day:A.g(dl,'dy'),time:A.g(dl,'tm')});A.toast('زمان جدید به مشتری اطلاع داده شد.');d()})}]);
+if(r.st==='pend'||r.st==='ok'||r.st==='re')a.push(['رد یا لغو',function(r,d){reason(r,d,'رد یا لغو نوبت')}]);
+if(r.st==='ok')a.push(['ثبت نتیجه بازدید',function(r,d){A.dlg('ثبت نتیجه بازدید',A.sel('rs','نتیجه',['خریدار شد','نیازمند پیگیری','منصرف شد'])+A.ta('nt','یادداشت','',''),'ثبت',function(){A.patch('ap',r.id,{st:'done'});A.toast('نتیجه‌ی بازدید ثبت شد.');d()})}]);
+return a}});
+</script></body></html>

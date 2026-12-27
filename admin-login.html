@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ورود به پنل مدیریت | پنل مدیریت خودرویار</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="m3.css"><link rel="stylesheet" href="admin.css"></head>
+<body><main class="auth"><form class="auth-card" id="f" novalidate><a class="logo" href="index.html"><span class="logo-mark">خ</span><span>خودرو<em>یار</em></span></a>
+<h1>ورود به پنل مدیریت</h1><p>نام کاربری و رمز عبورت را وارد کن.</p>
+<div class="banner" id="b" role="alert" hidden>نام کاربری یا رمز عبور درست نیست. دوباره تلاش کن.</div>
+<div class="field"><label for="u">نام کاربری</label><input class="control" id="u" autocomplete="username" dir="ltr" required></div>
+<div class="field" style="margin-top:20px"><label for="p">رمز عبور</label><input class="control" id="p" type="password" autocomplete="current-password" dir="ltr" required></div>
+<button class="btn" type="submit" style="margin-top:24px">ورود</button>
+<p class="note">نسخه‌ی نمایشی: admin / Admin@123</p></form></main>
+<script>
+var f=document.getElementById('f'),b=document.getElementById('b');
+f.addEventListener('submit',function(e){e.preventDefault();var u=document.getElementById('u'),p=document.getElementById('p');
+if(u.value.trim()==='admin'&&p.value==='Admin@123'){sessionStorage.setItem('kha_admin','1');location.href='admin-dashboard.html'}
+else{b.hidden=false;p.value='';u.focus()}});
+</script></body></html>

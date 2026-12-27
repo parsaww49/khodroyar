@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مدیریت مشتریان | پنل مدیریت خودرویار</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="m3.css"><link rel="stylesheet" href="admin.css"></head>
+<body data-title="مدیریت مشتریان"><main class="a-main" id="main"></main><script src="shared.js"></script><script src="admin.js"></script><script>
+var BASE=[{id:1,name:'علی رضایی',phone:'09123456789',email:'ali@example.com',city:'تهران'},{id:2,name:'مریم صالحی',phone:'09128887766',email:'maryam@example.com',city:'کرج'},{id:3,name:'امیر حسینی',phone:'09352223344',email:'amir@example.com',city:'تهران'},{id:4,name:'نیلوفر کاظمی',phone:'09196665544',email:'niloofar@example.com',city:'اصفهان'}],m=document.getElementById('main'),sel=null;
+function all(){var map={};function get(ph,nm){if(!map[ph])map[ph]={id:ph,phone:ph,name:nm||ph,email:'—',city:'—',items:[]};return map[ph]}
+BASE.forEach(function(c){map[c.phone]=Object.assign({items:[]},c)});
+A.reqs().forEach(function(r){get(r.phone,r.owner).items.push('درخواست فروش: '+r.car+' — '+A.RS[r.st][0])});
+A.apts().forEach(function(a){get(a.phone,a.cust).items.push((a.kind==='inspection'?'':'نوبت بازدید: ')+a.car+' — '+a.day+'، '+a.time+' ('+A.AS[a.st][0]+')')});
+A.cons().forEach(function(c){if(c.phone)get(c.phone,c.cust).items.push(c.type+(c.car?' — '+c.car:'')+' ('+A.CS[c.st][0]+')')});
+return Object.keys(map).map(function(k){return map[k]})}
+var C=all();sel=C[0];
+m.innerHTML='<div class="a-split"><section class="a-card"><div class="a-find">'+ic('search')+'<input type="search" id="cq" placeholder="جست‌وجوی مشتری" aria-label="جست‌وجوی مشتری"></div><p class="mt" style="margin:12px 0 0">مشتری‌ها از روی درخواست‌ها، نوبت‌ها و مشاوره‌ها ساخته می‌شوند (بر اساس شماره‌ی موبایل).</p><div class="clist" id="cl"></div></section><section class="a-card" id="cp"></section></div>';
+function list(){var q=document.getElementById('cq').value.trim();document.getElementById('cl').innerHTML=C.filter(function(c){return!q||(c.name+c.phone).indexOf(q)>-1}).map(function(c){return'<button class="citem'+(c===sel?' on':'')+'" data-i="'+A.esc(c.id)+'"><span class="avatar">'+A.esc(c.name[0])+'</span><span><b>'+A.esc(c.name)+'</b><br><small dir="ltr">'+c.phone+'</small></span></button>'}).join('')||'<p class="mt">مشتری پیدا نشد.</p>'}
+function prof(){var N=A.get('notes',{})[sel.id]||[];document.getElementById('cp').innerHTML='<h2>'+A.esc(sel.name)+'</h2><dl class="kv"><div><dt>موبایل</dt><dd dir="ltr">'+sel.phone+'</dd></div><div><dt>ایمیل</dt><dd dir="ltr">'+sel.email+'</dd></div><div><dt>شهر</dt><dd>'+sel.city+'</dd></div></dl><h3>درخواست‌ها، نوبت‌ها و مشاوره‌ها ('+fa(sel.items.length)+')</h3><ul class="list2">'+(sel.items.map(function(i){return'<li>'+A.esc(i)+'</li>'}).join('')||'<li class="mt">موردی ثبت نشده.</li>')+'</ul><h3>یادداشت و تاریخچه‌ی پیگیری</h3><form class="nf" id="nf">'+A.ta('nt','یادداشت جدید','','مثلاً تماس گرفته شد؛ فردا پیگیری شود')+'<button class="btn" type="submit">ثبت یادداشت</button></form><ol class="tline">'+N.map(function(n){return'<li>'+A.esc(n.t)+' <span class="mt">('+n.d+')</span></li>'}).join('')+'</ol>'}
+m.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b){sel=C.filter(function(c){return String(c.id)===b.dataset.i})[0];list();prof()}});
+m.addEventListener('input',function(e){if(e.target.id==='cq')list()});
+m.addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('nt').value.trim();if(!v)return;var o=A.get('notes',{});(o[sel.id]=o[sel.id]||[]).unshift({t:v,d:'اکنون'});A.set('notes',o);A.toast('یادداشت ثبت شد.');prof()});
+list();prof();
+</script></body></html>

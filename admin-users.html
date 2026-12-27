@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>کاربران و سطح دسترسی | پنل مدیریت خودرویار</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="m3.css"><link rel="stylesheet" href="admin.css"></head>
+<body data-title="کاربران و سطح دسترسی"><main class="a-main" id="main"></main><script src="shared.js"></script><script src="admin.js"></script><script>
+var m=document.getElementById('main'),SEC=A.S.slice(1),ROLES={'مدیر کل':[0,1,2,3,4,5,6,7,8,9,10],'کارشناس فروش':[0,1,2,3],'پشتیبان':[2,3,4],'ویراستار محتوا':[5,6,7]};
+var RAW=[{id:1,name:'مدیر سیستم',mobile:'09120000001',role:'مدیر کل',on:true},{id:2,name:'سمیرا کاظمی',mobile:'09120000002',role:'کارشناس فروش',on:true},{id:3,name:'پیمان نادری',mobile:'09120000003',role:'پشتیبان',on:true},{id:4,name:'ترانه امیری',mobile:'09120000004',role:'ویراستار محتوا',on:false}];
+function users(){return A.rows('us',RAW.concat(A.get('uadd',[])))}
+function perms(u){return u.perms||ROLES[u.role]}
+function dlg(u,draw){var p=perms(u);A.dlg(u.id?'ویرایش کاربر':'افزودن کاربر',A.inp('nm','نام و نام خانوادگی',u.name)+A.inp('mb','شماره‌ی موبایل',u.mobile,'tel')+A.sel('rl','نقش',Object.keys(ROLES),u.role)+'<fieldset style="border:0;padding:0;margin:0"><legend class="mt" style="margin-bottom:8px">دسترسی به بخش‌ها</legend><div class="perms">'+SEC.map(function(s,i){return'<label><input type="checkbox" data-p="'+i+'"'+(p.indexOf(i)>-1?' checked':'')+'>'+s[1]+'</label>'}).join('')+'</div></fieldset>','ذخیره',function(dl){
+var o={name:A.g(dl,'nm'),mobile:A.g(dl,'mb'),role:A.g(dl,'rl'),perms:[].slice.call(dl.querySelectorAll('[data-p]')).filter(function(c){return c.checked}).map(function(c){return+c.dataset.p})};
+if(u.id){A.patch('us',u.id,o)}else{var a=A.get('uadd',[]);a.push(Object.assign({id:100+a.length+1,on:true},o));A.set('uadd',a)}A.toast('تغییرات ذخیره شد.');draw()})
+.addEventListener('change',function(e){if(e.target.id==='rl'){var r=ROLES[e.target.value];e.currentTarget.querySelectorAll('[data-p]').forEach(function(c){c.checked=r.indexOf(+c.dataset.p)>-1})}})}
+m.innerHTML='<div id="l"></div>';
+var draw=A.list({el:document.getElementById('l'),chips:[['','همه']].concat(Object.keys(ROLES).map(function(r){return[r,r]})),key:function(r){return r.role},rows:users,search:function(r){return r.name+r.mobile},
+add:'<button class="btn" id="au">'+ic('plus')+'افزودن کاربر</button>',
+cols:[['نام',function(r){return'<b>'+r.name+'</b>'}],['موبایل',function(r){return'<span dir="ltr">'+r.mobile+'</span>'}],['نقش',function(r){return'<span class="status info">'+r.role+'</span>'}],['دسترسی',function(r){return fa(perms(r).length)+' بخش'}],['وضعیت',function(r){return r.on?'<span class="status ok">فعال</span>':'<span class="status no">غیرفعال</span>'}]],
+acts:function(r){return[['ویرایش',function(r,d){dlg(r,d)}],[r.on?'غیرفعال‌سازی':'فعال‌سازی',function(r,d){A.patch('us',r.id,{on:!r.on});A.toast('وضعیت کاربر تغییر کرد.');d()}]]}});
+document.getElementById('au').onclick=function(){dlg({name:'',mobile:'',role:'پشتیبان'},draw)};
+</script></body></html>

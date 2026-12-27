@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>گزارش‌ها و آمار | پنل مدیریت خودرویار</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="m3.css"><link rel="stylesheet" href="admin.css"></head>
+<body data-title="گزارش‌ها و آمار"><main class="a-main" id="main"></main><script src="shared.js"></script><script src="admin.js"></script><script>
+var m=document.getElementById('main'),TY={req:'درخواست‌های فروش',apt:'نوبت‌ها',con:'مشاوره و خدمات',lst:'آگهی‌ها',ads:'تبلیغات',art:'مقاله‌ها'},cols=['مورد','تعداد'],rows=[];
+m.innerHTML='<div class="a-card a-tool">'+A.sel('ty','نوع گزارش',Object.keys(TY).map(function(k){return[k,TY[k]]}),'req')+'<button class="btn" id="ex">'+ic('download')+'خروجی CSV</button></div><div id="rp" class="a-stack"></div>';
+function group(arr,keyFn,labelFn){var c={};arr.forEach(function(x){var k=keyFn(x);c[k]=(c[k]||0)+1});return Object.keys(c).map(function(k){return[labelFn?labelFn(k):k,c[k]]})}
+function build(k){
+if(k==='req'){cols=['وضعیت','تعداد'];return Object.keys(A.RS).map(function(s){return[A.RS[s][0],A.reqs().filter(function(r){return r.st===s}).length]})}
+if(k==='apt'){cols=['وضعیت','تعداد'];var a=A.apts();return Object.keys(A.AS).map(function(s){return[A.AS[s][0],a.filter(function(r){return r.st===s}).length]}).concat([['— کارشناسی فنی',a.filter(function(r){return r.kind==='inspection'}).length],['— بازدید',a.filter(function(r){return r.kind!=='inspection'}).length]])}
+if(k==='con'){cols=['موضوع','تعداد'];return group(A.cons(),function(r){return r.type})}
+if(k==='lst'){cols=['وضعیت','تعداد'];return Object.keys(A.LS).map(function(s){return[A.LS[s][0],A.listings().filter(function(r){return r.st===s}).length]})}
+if(k==='art'){cols=['وضعیت','تعداد'];var L=ARTS.get();return[['منتشرشده',L.filter(function(a){return a.status==='pub'}).length],['پیش‌نویس',L.filter(function(a){return a.status!=='pub'}).length]]}
+cols=['تبلیغ (نمایش)','تعداد'];var s=ADS.stat();return ADS.get().map(function(a){return[a.title+' — نمایش',(s[a.id]||{}).imp||0]}).concat(ADS.get().map(function(a){return[a.title+' — کلیک',(s[a.id]||{}).clk||0]}))}
+function draw(){var k=document.getElementById('ty').value;rows=build(k);var tot=rows.reduce(function(s,r){return s+r[1]},0);
+document.getElementById('rp').innerHTML='<div class="a-stats"><div class="a-card stat"><b>'+fa(rows.length>1&&k!=='apt'?tot:tot)+'</b><span class="mt">مجموع</span></div></div><div class="a-card"><h2>'+TY[k]+'</h2>'+A.bars(rows.map(function(r){return r[0]}),rows.map(function(r){return r[1]}))+'</div><div class="a-card wrap-x"><table class="tbl a-tbl"><tr><th>'+cols[0]+'</th><th>'+cols[1]+'</th></tr>'+rows.map(function(r){return'<tr><td>'+A.esc(r[0])+'</td><td>'+fa(r[1])+'</td></tr>'}).join('')+'</table></div>'}
+m.addEventListener('change',draw);
+document.getElementById('ex').onclick=function(){var csv='\ufeff'+cols.join(',')+'\n'+rows.map(function(r){return'"'+String(r[0]).replace(/"/g,'""')+'",'+r[1]}).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='report.csv';a.click();A.toast('خروجی گزارش دانلود شد.')};
+draw();
+</script></body></html>

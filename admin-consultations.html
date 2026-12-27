@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مشاوره و خدمات | پنل مدیریت خودرویار</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="m3.css"><link rel="stylesheet" href="admin.css"></head>
+<body data-title="مشاوره و خدمات"><main class="a-main" id="main"></main><script src="shared.js"></script><script src="admin.js"></script><script>
+var m=document.getElementById('main');m.innerHTML='<div id="l"></div>';
+A.list({el:document.getElementById('l'),chips:[['','همه'],['new','جدید'],['ref','ارجاع‌شده'],['proc','در حال بررسی'],['done','تکمیل‌شده']],key:function(r){return r.st},chips2:[['','همه موضوع‌ها'],['درخواست خرید','خرید'],['مشاوره خرید','مشاوره خرید'],['تسهیلات خرید','تسهیلات'],['معاوضه خودرو','معاوضه'],['فروش خودرو','فروش'],['کارشناسی فنی','کارشناسی'],['انتقال سند','انتقال سند'],['تماس با ما','تماس با ما']],key2:function(r){return r.type},rows:A.cons,search:function(r){return r.cust+r.type},
+cols:[['مشتری',function(r){return'<b>'+r.cust+'</b>'}],['موضوع',function(r){return r.type}],['تاریخ',function(r){return r.date}],['کارشناس',function(r){return r.who}],['وضعیت',function(r){return A.sb(A.CS,r.st)}]],
+acts:function(r){var a=[];if(r.details)a.push(['جزئیات',function(r){A.showDetails(r)}]);
+if(r.st==='new'||r.st==='proc')a.push(['ارجاع به کارشناس',function(r,d){A.dlg('ارجاع به کارشناس',A.sel('ex','کارشناس',['کارشناس فروش','کارشناس فنی','کارشناس مالی']),'ارجاع',function(dl){A.patch('cn',r.id,{st:'ref',who:A.g(dl,'ex')});A.toast('درخواست ارجاع داده شد.');d()})}]);
+if(r.st!=='done')a.push(['ثبت نتیجه',function(r,d){A.dlg('ثبت نتیجه',A.sel('s','وضعیت',[['proc','در حال بررسی'],['done','تکمیل‌شده']])+A.ta('nt','توضیحات','',''),'ثبت و اطلاع‌رسانی',function(dl){A.patch('cn',r.id,{st:A.g(dl,'s')});A.toast('وضعیت ثبت شد و به مشتری اطلاع داده شد.');d()})}]);
+return a}});
+</script></body></html>

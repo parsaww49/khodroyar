@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>تأیید کد | خودرویار</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="m3.css"></head>
+<body><main class="auth"><form class="auth-card" id="f" action="dashboard.html" novalidate><a class="logo" href="index.html"><span class="logo-mark">خ</span><span>خودرو<em>یار</em></span></a>
+<h1>کد تأیید را وارد کن</h1><p>کد ۵ رقمی به شماره‌ی موبایلت پیامک شد. <a class="link" href="login.html">ویرایش شماره</a></p>
+<div class="otp" role="group" aria-label="کد تأیید"><input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="رقم ۱"><input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="رقم ۲"><input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="رقم ۳"><input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="رقم ۴"><input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="رقم ۵"></div>
+<div id="e" role="alert" style="text-align:center;color:var(--brand);min-height:24px"></div>
+<div class="resend"><span id="t">ارسال دوباره تا ۰۲:۰۰</span><button type="button" id="r" disabled>ارسال دوباره کد</button></div>
+<button class="btn" type="submit">تأیید و ورود</button></form></main>
+<script>
+var I=[].slice.call(document.querySelectorAll('.otp input')),L='۰۱۲۳۴۵۶۷۸۹',e=document.getElementById('e');
+function n(v){return v.replace(/[۰-۹]/g,function(d){return L.indexOf(d)}).replace(/\D/g,'')}
+I.forEach(function(x,i){x.addEventListener('input',function(){x.value=n(x.value).slice(-1);e.textContent='';if(x.value&&I[i+1])I[i+1].focus()});
+x.addEventListener('keydown',function(k){if(k.key==='Backspace'&&!x.value&&I[i-1])I[i-1].focus()});
+x.addEventListener('paste',function(p){p.preventDefault();var d=n((p.clipboardData||window.clipboardData).getData('text'));I.forEach(function(y,j){y.value=d[j]||''});I[Math.min(d.length,4)].focus()})});
+I[0].focus();
+document.getElementById('f').addEventListener('submit',function(ev){var z=I.filter(function(x){return!x.value})[0];if(z){ev.preventDefault();e.textContent='کد ۵ رقمی را کامل وارد کن.';z.focus()}});
+var s=120,t=document.getElementById('t'),r=document.getElementById('r');
+function f(v){return String(v).padStart(2,'0').replace(/\d/g,function(d){return L[d]})}
+function tick(){if(s>0){t.textContent='ارسال دوباره تا '+f(Math.floor(s/60))+':'+f(s%60);s--;setTimeout(tick,1000)}else{t.textContent='کد را دریافت نکردی؟';r.disabled=false}}
+tick();r.addEventListener('click',function(){s=120;r.disabled=true;tick()});
+</script></body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>نوشتن و ویرایش مقاله | پنل مدیریت خودرویار</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="m3.css"><link rel="stylesheet" href="admin.css"></head>
+<body data-title="نوشتن و ویرایش مقاله"><main class="a-main" id="main"></main><script src="shared.js"></script><script src="admin.js"></script><script>
+var m=document.getElementById('main'),id=A.q('id'),all=ARTS.get(),src=id?all.filter(function(x){return x.id==id})[0]:null,today=new Date().toISOString().slice(0,10);
+var d=src||{title:'',slug:'',excerpt:'',body:'',category:'راهنمای خرید',tags:'',author:'تیم خودرویار',date:today,tone:'primary',heroAlt:'',focus:'',metaTitle:'',metaDesc:'',canonical:'',ogImage:'',status:'draft'};
+var ctl=function(id,v,ex){return'<input class="control" id="'+id+'" value="'+A.esc(v||'')+'" '+(ex||'')+'>'},
+sel=function(id,l,o,v){return A.sel(id,l,o,v)},tone=[['primary','قرمز'],['secondary','آبی'],['tertiary','سبز'],['dark','تیره']];
+m.innerHTML='<form id="f" class="a-two" novalidate><div class="a-stack"><section class="a-card"><h2>'+(src?'ویرایش مقاله':'مقاله‌ی جدید')+'</h2><div class="a-stack" style="gap:20px;padding-top:8px">'+
+A.f('عنوان مقاله','title',ctl('title',d.title,'required'))+A.f('اسلاگ (بخش آدرس)','slug',ctl('slug',d.slug,'required dir="ltr" style="text-align:right"'))+
+A.f('خلاصه (حداکثر ۳۰۰ نویسه)','excerpt','<textarea class="control" id="excerpt" maxlength="300" required>'+A.esc(d.excerpt)+'</textarea>')+
+'<div><div class="tb"><button type="button" class="btn text sm" data-ins="## ">زیرعنوان ۲</button><button type="button" class="btn text sm" data-ins="### ">زیرعنوان ۳</button><button type="button" class="btn text sm" data-wrap="**">پررنگ</button><button type="button" class="btn text sm" data-ins="- ">لیست</button><button type="button" class="btn text sm" data-link="1">لینک</button></div>'+
+A.f('متن مقاله','body','<textarea class="control" id="body" required style="min-height:340px">'+A.esc(d.body)+'</textarea>')+'<div class="cnt" id="wc"></div></div>'+
+'<div class="a-tool">'+sel('category','دسته',['راهنمای خرید','کارشناسی','معاوضه','نگهداری','اخبار'],d.category)+A.f('نویسنده','author',ctl('author',d.author))+A.f('تاریخ انتشار','date',ctl('date',d.date,'type="date"'))+'</div>'+
+'<div class="a-tool">'+A.f('برچسب‌ها (با ویرگول جدا کن)','tags',ctl('tags',d.tags))+sel('tone','رنگ تصویر شاخص',tone,d.tone)+'</div>'+A.f('متن جایگزین تصویر شاخص (alt)','heroAlt',ctl('heroAlt',d.heroAlt))+
+'</div></section><div class="dact" style="margin:0"><button type="button" class="btn text" id="pv">پیش‌نمایش</button><button type="button" class="btn secondary" id="sv">ذخیره‌ی پیش‌نویس</button><button type="button" class="btn" id="pb">انتشار</button></div></div>'+
+'<aside class="a-stick a-stack"><section class="a-card"><h2>سئو</h2><div class="a-stack" style="gap:20px;padding-top:8px">'+A.f('کلمه‌ی کلیدی اصلی','focus',ctl('focus',d.focus))+
+A.f('عنوان متا','metaTitle',ctl('metaTitle',d.metaTitle))+'<div class="cnt" id="ct" style="margin-top:-14px"></div>'+
+A.f('توضیح متا','metaDesc','<textarea class="control" id="metaDesc">'+A.esc(d.metaDesc)+'</textarea>')+'<div class="cnt" id="cd" style="margin-top:-14px"></div>'+
+A.f('آدرس canonical (اختیاری)','canonical',ctl('canonical',d.canonical,'dir="ltr" style="text-align:right"'))+A.f('تصویر شبکه‌های اجتماعی (آدرس، اختیاری)','ogImage',ctl('ogImage',d.ogImage,'dir="ltr" style="text-align:right"'))+'</div></section>'+
+'<section class="a-card"><h2>پیش‌نمایش در گوگل</h2><div class="snip"><div class="t" id="st"></div><div class="u" id="su"></div><div class="d" id="sd"></div></div></section>'+
+'<section class="a-card"><h2>تحلیل سئو <span id="sc" class="status" style="margin-inline-start:8px"></span></h2><div class="meter"><i id="sb"></i></div><ul class="seo-list" id="sl"></ul></section></aside></form>';
+var g=function(i){return document.getElementById(i).value},touched=!!(src&&src.slug&&src.slug!==slugify(src.title));
+function read(){return{title:g('title'),slug:g('slug'),excerpt:g('excerpt'),body:g('body'),category:g('category'),tags:g('tags'),author:g('author'),date:g('date'),tone:g('tone'),heroAlt:g('heroAlt'),focus:g('focus'),metaTitle:g('metaTitle'),metaDesc:g('metaDesc'),canonical:g('canonical'),ogImage:g('ogImage')}}
+function upd(){var a=read(),r=A.seo(a),t=a.metaTitle||a.title;
+document.getElementById('wc').textContent=fa(r.words)+' کلمه';document.getElementById('ct').textContent=fa((a.metaTitle||'').length)+' / ۷۰';document.getElementById('cd').textContent=fa((a.metaDesc||'').length)+' / ۱۶۰';
+var base=(ST.siteUrl||'https://example.com').replace(/\/?$/,'/');document.getElementById('st').textContent=(t||'عنوان مقاله')+' | خودرویار';document.getElementById('su').textContent=base+'article.html?slug='+(a.slug||'');document.getElementById('sd').textContent=(a.metaDesc||a.excerpt||'توضیح مقاله اینجا نمایش داده می‌شود.').slice(0,160);
+var s=document.getElementById('sc');s.textContent=fa(r.score)+'٪';s.className='status '+(r.score>=80?'ok':r.score>=50?'':'bad');var b=document.getElementById('sb');b.style.width=r.score+'%';b.style.background=r.score>=80?'var(--md-tertiary)':r.score>=50?'#d9a300':'var(--md-error)';
+document.getElementById('sl').innerHTML=r.items.map(function(x){return'<li class="'+(x[0]?'ok':'no')+'"><b>'+(x[0]?'✓':'✕')+'</b><span>'+x[1]+'</span></li>'}).join('')}
+var F=document.getElementById('f');
+F.addEventListener('input',function(e){if(e.target.id==='slug')touched=true;if(e.target.id==='title'&&!touched)document.getElementById('slug').value=slugify(e.target.value);upd()});F.addEventListener('change',upd);upd();
+F.addEventListener('click',function(e){var t=document.getElementById('body'),b=e.target.closest('button');if(!b)return;var s=t.selectionStart,en=t.selectionEnd,sel=t.value.slice(s,en),ins=null;
+if(b.dataset.ins){var ls=t.value.lastIndexOf('\n',s-1)+1;t.setRangeText(b.dataset.ins,ls,ls,'end');ins=1}
+else if(b.dataset.wrap){t.setRangeText(b.dataset.wrap+(sel||'متن')+b.dataset.wrap,s,en,'select');ins=1}
+else if(b.dataset.link){t.setRangeText('['+(sel||'متن لینک')+'](آدرس)',s,en,'select');ins=1}
+if(ins){t.focus();upd()}});
+function save(st){var a=read();a.status=st;if(!a.slug)a.slug=slugify(a.title);var L=ARTS.get();
+if(L.some(function(x){return x.slug===a.slug&&(!src||x.id!==src.id)})){A.toast('این اسلاگ قبلاً استفاده شده؛ آن را عوض کن.');return false}
+if(src){L=L.map(function(x){return x.id===src.id?Object.assign({},x,a):x})}else{a.id=L.reduce(function(m,x){return Math.max(m,x.id)},0)+1;L.push(a)}ARTS.set(L);return true}
+function go(st,msg){if(!F.reportValidity())return;if(save(st)){A.toast(msg);setTimeout(function(){location.href='admin-articles.html'},700)}}
+document.getElementById('sv').onclick=function(){go('draft','پیش‌نویس ذخیره شد.')};
+document.getElementById('pb').onclick=function(){if(!F.reportValidity())return;var r=A.seo(read());
+if(r.score<80)A.dlg('انتشار با امتیاز سئوی '+fa(r.score)+'٪','چند مورد در تحلیل سئو هنوز رعایت نشده است. می‌خواهی همین حالا منتشر شود؟','منتشر کن',function(){go('pub','مقاله منتشر شد.')});else go('pub','مقاله منتشر شد.')};
+document.getElementById('pv').onclick=function(){A.dlg('پیش‌نمایش مقاله','<h2 style="margin:0">'+A.esc(g('title'))+'</h2><div class="prose" style="max-width:none">'+mdRender(g('body'))+'</div>',null)};
+</script></body></html>

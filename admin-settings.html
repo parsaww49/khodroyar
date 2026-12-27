@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>تنظیمات | پنل مدیریت خودرویار</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="m3.css"><link rel="stylesheet" href="admin.css"></head>
+<body data-title="تنظیمات"><main class="a-main" id="main"></main><script src="shared.js"></script><script src="admin.js"></script><script>
+var m=document.getElementById('main'),S=Object.assign({name:'خودرویار',phone:'۰۲۱-۱۲۳۴۵۶۷۸',addr:'تهران، خیابان آزادی',hours:'همه‌روزه ۹ تا ۲۰',siteUrl:'https://khodroyar.example',n1:true,n2:true,n3:false,tfa:true,to:'30'},A.get('set',{}));
+m.innerHTML='<form class="a-stack" id="sf" style="max-width:760px"><section class="a-card"><h2>اطلاعات نمایشگاه</h2><div class="a-stack" style="gap:20px;padding-top:8px">'+A.inp('name','نام نمایشگاه',S.name)+A.inp('phone','تلفن',S.phone)+A.inp('addr','نشانی',S.addr)+A.inp('hours','ساعت کاری',S.hours)+A.inp('siteUrl','آدرس سایت (برای canonical و نقشه‌ی سایت)',S.siteUrl,'url')+'</div></section>'+
+'<section class="a-card"><h2>اعلان‌ها</h2>'+A.sw('n1','پیامک درخواست فروش جدید','پیامک برای هر درخواست تازه',S.n1)+A.sw('n2','اعلان نوبت‌های بازدید','یادآوری نوبت‌های روز',S.n2)+A.sw('n3','گزارش هفتگی ایمیلی','خلاصه‌ی آمار هر هفته',S.n3)+'</section>'+
+'<section class="a-card"><h2>امنیت</h2>'+A.sw('tfa','ورود دومرحله‌ای','تأیید با کد پیامکی هنگام ورود',S.tfa)+'<div style="padding-top:20px">'+A.sel('to','خروج خودکار پس از عدم فعالیت',[['15','۱۵ دقیقه'],['30','۳۰ دقیقه'],['60','۶۰ دقیقه']],S.to)+'</div></section>'+
+'<div class="dact" style="margin:0"><button class="btn" type="submit">ذخیره‌ی تنظیمات</button></div></form>';
+document.getElementById('sf').addEventListener('submit',function(e){e.preventDefault();var g=function(i){return document.getElementById(i)};
+A.set('set',{name:g('name').value,phone:g('phone').value,addr:g('addr').value,hours:g('hours').value,siteUrl:g('siteUrl').value,n1:g('n1').checked,n2:g('n2').checked,n3:g('n3').checked,tfa:g('tfa').checked,to:g('to').value});A.toast('تنظیمات ذخیره شد.')});
+</script></body></html>

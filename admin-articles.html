@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مقاله‌ها | پنل مدیریت خودرویار</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="m3.css"><link rel="stylesheet" href="admin.css"></head>
+<body data-title="مقاله‌ها"><main class="a-main" id="main"></main><script src="shared.js"></script><script src="admin.js"></script><script>
+var m=document.getElementById('main'),ST2={pub:['منتشرشده','ok'],draft:['پیش‌نویس','info']};
+m.innerHTML='<div class="a-card" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between"><span class="mt">برای سئو: عنوان و توضیح متای مناسب، کلمه‌ی کلیدی، زیرعنوان و لینک داخلی. امتیاز سئو هر مقاله در جدول دیده می‌شود.</span><button class="btn secondary" id="sm">'+ic('download')+'دانلود sitemap.xml</button></div><div id="l"></div>';
+var draw=A.list({el:document.getElementById('l'),chips:[['','همه'],['pub','منتشرشده'],['draft','پیش‌نویس']],key:function(r){return r.status},
+add:'<a class="btn" href="admin-article-edit.html">'+ic('plus')+'نوشتن مقاله</a>',
+rows:function(){return ARTS.get().slice().sort(function(a,b){return a.date<b.date?1:-1})},search:function(r){return r.title+r.category+(r.focus||'')},
+cols:[['عنوان',function(r){return'<b>'+A.esc(r.title)+'</b><br><span class="mt">'+A.esc(r.focus||'بدون کلمه‌ی کلیدی')+'</span>'}],['دسته',function(r){return r.category}],['تاریخ',function(r){return new Date(r.date).toLocaleDateString('fa-IR')}],
+['امتیاز سئو',function(r){var s=A.seo(r).score;return'<span class="status '+(s>=80?'ok':s>=50?'':'bad')+'">'+fa(s)+'٪</span>'}],['وضعیت',function(r){return A.sb(ST2,r.status)}]],
+acts:function(r){var a=[['ویرایش','admin-article-edit.html?id='+r.id,1]];if(r.status==='pub')a.push(['مشاهده','article.html?slug='+encodeURIComponent(r.slug),1]);
+a.push([r.status==='pub'?'بازگشت به پیش‌نویس':'انتشار',function(r,d){var L=ARTS.get();L.forEach(function(x){if(x.id===r.id)x.status=r.status==='pub'?'draft':'pub'});ARTS.set(L);A.toast(r.status==='pub'?'مقاله از سایت برداشته شد.':'مقاله منتشر شد.');d()}]);
+a.push(['حذف',function(r,d){A.dlg('حذف مقاله','«'+A.esc(r.title)+'» برای همیشه حذف شود؟','حذف',function(){ARTS.set(ARTS.get().filter(function(x){return x.id!==r.id}));A.toast('مقاله حذف شد.');d()})}]);return a}});
+document.getElementById('sm').onclick=function(){
+var base=(ST.siteUrl||(location.origin+location.pathname.replace(/[^\/]*$/,''))).replace(/\/?$/,'/'),x=function(s){return s.replace(/&/g,'&amp;')};
+var pages=['index.html','car-listing.html','services.html','blog.html','about.html','contact.html','sell-car.html','buy-car.html','inspection.html','swap-car.html','consultation.html','appointment.html'].map(function(p){return[base+p,'']});
+var arts=ARTS.get().filter(function(a){return a.status==='pub'}).map(function(a){return[base+'article.html?slug='+encodeURIComponent(a.slug),a.date]});
+var cars=CARS.map(function(c){return[base+'car-details.html?id='+c.id,'']});
+var xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.concat(cars,arts).map(function(u){return'<url><loc>'+x(u[0])+'</loc>'+(u[1]?'<lastmod>'+u[1]+'</lastmod>':'')+'</url>'}).join('\n')+'\n</urlset>';
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xml],{type:'application/xml'}));a.download='sitemap.xml';a.click();A.toast('فایل sitemap.xml دانلود شد.')};
+</script></body></html>

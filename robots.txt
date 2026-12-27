@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /admin-
+Disallow: /dashboard.html
+Disallow: /profile.html
+Disallow: /my-
+Disallow: /notifications.html
+Disallow: /sell-request-view.html
+Disallow: /success.html
+Disallow: /login.html
+Disallow: /otp.html
+Disallow: /favorites.html
+Disallow: /compare.html
+Disallow: /error.html
+Disallow: /empty-
+
+Sitemap: https://khodroyar.example/sitemap.xml

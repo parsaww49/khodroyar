@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ویرایش آگهی | پنل مدیریت خودرویار</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="m3.css"><link rel="stylesheet" href="admin.css"></head>
+<body data-title="ویرایش آگهی"><main class="a-main" id="main"></main><script src="shared.js"></script><script src="admin.js"></script><script>
+var m=document.getElementById('main'),q=A.q('id'),fr=A.q('from'),src=q?A.listings().filter(function(x){return x.id==q})[0]:null,rq=fr?A.reqs().filter(function(x){return x.id==fr})[0]:null;
+var d=src||(rq?{name:rq.car+' '+fd(rq.year),year:rq.year,km:rq.km,price:rq.ask,gear:rq.gear||'اتوماتیک',color:rq.color||'',fuel:rq.fuel||'بنزین',brand:'',origin:'',cat:'سدان',cst:'موجود',desc:''}:{name:'',year:1403,km:0,price:'',gear:'اتوماتیک',color:'',fuel:'بنزین',brand:'',origin:'',cat:'سدان',cst:'موجود',desc:''});
+document.querySelector('h1')||0;
+m.innerHTML='<div class="a-two"><form class="a-card" id="ef" novalidate><h2>'+(src?'ویرایش آگهی':'آگهی جدید')+'</h2><div class="a-stack">'+A.inp('name','عنوان آگهی',d.name)+A.ta('desc','توضیحات',d.desc,'وضعیت بدنه، سرویس‌ها و نکات مهم خودرو')+A.inp('price','قیمت نهایی (تومان)',d.price,'number')+
+'<div class="a-tool">'+A.sel('year','سال تولید',[1403,1402,1401,1400,1399,1398,1397].map(function(y){return[y,fd(y)]}),d.year)+A.inp('km','کارکرد (کیلومتر)',d.km,'number')+A.sel('gear','گیربکس',['اتوماتیک','دنده‌ای'],d.gear)+'</div>'+'<div class="a-tool">'+A.sel('color','رنگ',[['','نامشخص']].concat(['سفید', 'مشکی', 'نقره\u200cای', 'خاکستری', 'قرمز', 'آبی', 'سبز', 'قهوه\u200cای', 'سایر'].map(function(x){return[x,x]})),d.color)+A.sel('brand','برند',[['','سایر']].concat(['ایران\u200cخودرو', 'سایپا', 'کیا', 'هیوندای', 'هایما', 'ام\u200cوی\u200cام', 'چری', 'بی\u200cوای\u200cدی'].map(function(x){return[x,x]})),d.brand||'')+A.sel('origin','ساخت',[['','نامشخص'],'ایرانی','چینی','کره‌ای','سایر خارجی'],d.origin||'')+A.sel('fuel','سوخت',['بنزین', 'دوگانه\u200cسوز (بنزین و CNG)', 'گازوئیل', 'هیبریدی', 'برقی'],d.fuel)+'</div>'+
+'<div class="a-tool">'+A.sel('cat','دسته‌بندی',['سدان','شاسی‌بلند','هاچ‌بک','لوکس','اقتصادی','صفر کیلومتر'],d.cat)+A.sel('cst','وضعیت خودرو',['موجود','رزروشده','فروخته‌شده'],d.cst)+'</div>'+
+'<div class="dact" style="margin:0"><button type="button" class="btn secondary" id="sv">ذخیره‌ی پیش‌نویس</button><button type="button" class="btn" id="pb">انتشار آگهی</button></div></div></form>'+
+'<aside class="a-stick"><div class="a-card"><h2>پیش‌نمایش در سایت</h2><div id="pv"></div></div></aside></div>';
+var F=document.getElementById('ef'),g=function(i){return document.getElementById(i).value};
+function pv(){document.getElementById('pv').innerHTML=carCard({id:0,name:g('name')||'عنوان آگهی',year:+g('year'),km:+g('km')||0,gear:g('gear'),price:+g('price')||0,c:'#c52832',tag:g('cat')})}
+F.addEventListener('input',pv);F.addEventListener('change',pv);pv();
+function save(st){var o={name:g('name'),desc:g('desc'),price:+g('price'),year:+g('year'),km:+g('km'),gear:g('gear'),color:g('color'),fuel:g('fuel'),brand:g('brand'),origin:g('origin'),cat:g('cat'),cst:g('cst'),st:st,tag:g('cat')};
+if(src){A.patch('lst',src.id,o)}else{var c=A.get('custom',[]);c.push(Object.assign({id:1000+c.length+1,c:'#c52832'},o));A.set('custom',c)}}
+document.getElementById('sv').onclick=function(){if(!F.reportValidity())return;save('draft');A.toast('تغییرات ذخیره شد.');setTimeout(function(){location.href='admin-listings.html'},700)};
+document.getElementById('pb').onclick=function(){if(!F.reportValidity())return;A.dlg('آماده‌ی انتشار؟','پس از انتشار، آگهی در سایت نمایش داده می‌شود. اطلاعات را در پیش‌نمایش بازبینی کرده‌ای؟','بله، منتشر کن',function(){save('pub');A.toast('آگهی منتشر شد و نتیجه به کاربر اطلاع داده شد.');setTimeout(function(){location.href='admin-listings.html'},900)})};
+</script></body></html>

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>آگهی‌ها و خودروها | پنل مدیریت خودرویار</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="m3.css"><link rel="stylesheet" href="admin.css"></head>
+<body data-title="آگهی‌ها و خودروها"><main class="a-main" id="main"></main><script src="shared.js"></script><script src="admin.js"></script><script>
+var m=document.getElementById('main');m.innerHTML='<div id="l"></div>';
+A.list({el:document.getElementById('l'),chips:[['','همه'],['pub','منتشرشده'],['draft','پیش‌نویس'],['sold','فروخته‌شده'],['off','غیرفعال']],key:function(r){return r.st},
+add:'<a class="btn" href="admin-listing-edit.html">'+ic('plus')+'افزودن آگهی</a>',rows:A.listings,search:function(r){return r.name},
+cols:[['عنوان',function(r){return'<b>'+r.name+'</b>'}],['سال',function(r){return fd(r.year)}],['دسته',function(r){return r.cat}],['برند',function(r){return r.brand||'—'}],['سوخت',function(r){return r.fuel||'بنزین'}],['قیمت',function(r){return fa(r.price)+' تومان'}],['وضعیت',function(r){return A.sb(A.LS,r.st)}]],
+acts:function(r){return[['ویرایش','admin-listing-edit.html?id='+r.id,1],
+['تغییر وضعیت',function(r,d){A.dlg('تغییر وضعیت آگهی',A.sel('s','وضعیت جدید',Object.keys(A.LS).map(function(k){return[k,A.LS[k][0]]}),r.st),'ذخیره',function(dl){A.patch('lst',r.id,{st:A.g(dl,'s')});A.toast('وضعیت آگهی ذخیره شد.');d()})}],
+['غیرفعال یا حذف',function(r,d){A.dlg('غیرفعال‌سازی یا حذف',A.sel('o','عملیات',[['off','غیرفعال‌سازی (قابل بازگشت)'],['del','حذف کامل']]),'تأیید',function(dl){if(A.g(dl,'o')==='del')A.patch('lst',r.id,{del:true});else A.patch('lst',r.id,{st:'off'});A.toast('تغییرات ذخیره شد.');d()})}]]}});
+</script></body></html>

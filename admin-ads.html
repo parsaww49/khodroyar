@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>تبلیغات سایت | پنل مدیریت خودرویار</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="m3.css"><link rel="stylesheet" href="admin.css"></head>
+<body data-title="تبلیغات سایت"><main class="a-main" id="main"></main><script src="shared.js"></script><script src="admin.js"></script><script>
+var m=document.getElementById('main'),PL={home:'صفحه‌ی اصلی (زیر جستجو)',listing:'فهرست خودروها (بالای نتایج)',details:'صفحه‌ی خودرو (بالای خودروهای مشابه)',blog:'مقاله‌ها (بالای فهرست و پایین هر مقاله)'},
+TN={primary:'قرمز',secondary:'آبی',tertiary:'سبز',dark:'تیره'},SS={live:['فعال','ok'],sched:['زمان‌بندی‌شده','info'],ended:['پایان‌یافته','no'],off:['متوقف','bad']};
+m.innerHTML='<div class="a-card"><span class="mt">لینک‌های خارجی به‌صورت خودکار با <b dir="ltr">rel="sponsored nofollow noopener"</b> ثبت می‌شوند تا برای سئو مشکلی ایجاد نکنند. برای تصویر تبلیغ، متن جایگزین (alt) اجباری است. تعداد نمایش و کلیک در همین مرورگر شمرده می‌شود.</span></div><div id="l"></div>';
+function dlg(a,draw){var n=!a.id,v=a||{};
+var o=A.dlg(n?'تبلیغ جدید':'ویرایش تبلیغ',A.inp('ti','عنوان تبلیغ',v.title||'')+A.inp('tx','متن کوتاه',v.text||'')+A.inp('cta','متن دکمه',v.cta||'')+
+A.f('آدرس لینک (داخلی مثل inspection.html یا خارجی با https)','url','<input class="control" id="url" value="'+A.esc(v.url||'')+'" required dir="ltr" pattern="(https?://.+|[\\w\\-./?=&#%;]+)" style="text-align:right">')+
+A.sel('pl','محل نمایش',Object.keys(PL).map(function(k){return[k,PL[k]]}),v.placement||'home')+A.sel('tn','رنگ',Object.keys(TN).map(function(k){return[k,TN[k]]}),v.tone||'primary')+
+'<div class="a-tool">'+A.f('شروع (اختیاری)','st','<input class="control" id="st" type="date" value="'+(v.start||'')+'">')+A.f('پایان (اختیاری)','en','<input class="control" id="en" type="date" value="'+(v.end||'')+'">')+'</div>'+
+A.f('آدرس تصویر (اختیاری)','img','<input class="control" id="img" value="'+A.esc(v.imgUrl||'')+'" dir="ltr" style="text-align:right">')+A.f('متن جایگزین تصویر (alt)','alt','<input class="control" id="alt" value="'+A.esc(v.alt||'')+'">'),
+n?'افزودن':'ذخیره',function(dl){var L=ADS.get(),o={title:A.g(dl,'ti'),text:A.g(dl,'tx'),cta:A.g(dl,'cta'),url:A.g(dl,'url'),placement:A.g(dl,'pl'),tone:A.g(dl,'tn'),start:A.g(dl,'st'),end:A.g(dl,'en'),imgUrl:A.g(dl,'img'),alt:A.g(dl,'alt')};
+if(n){o.id=L.reduce(function(m,x){return Math.max(m,x.id)},0)+1;o.on=true;L.push(o)}else L=L.map(function(x){return x.id===a.id?Object.assign({},x,o):x});ADS.set(L);A.toast('تبلیغ ذخیره شد.');draw()});
+o.querySelector('#img').addEventListener('input',function(){o.querySelector('#alt').required=!!this.value});o.querySelector('#alt').required=!!(v.imgUrl)}
+var draw=A.list({el:document.getElementById('l'),chips:[['','همه'],['live','فعال'],['sched','زمان‌بندی‌شده'],['off','متوقف'],['ended','پایان‌یافته']],key:function(r){return ADS.status(r)},
+add:'<button class="btn" id="na">'+ic('plus')+'تبلیغ جدید</button>',rows:ADS.get,search:function(r){return r.title+r.text},
+cols:[['تبلیغ',function(r){return'<b>'+A.esc(r.title)+'</b><br><span class="mt">'+A.esc(r.text)+'</span>'}],['محل نمایش',function(r){return PL[r.placement]}],
+['بازه',function(r){return(r.start||r.end)?(r.start?new Date(r.start).toLocaleDateString('fa-IR'):'—')+' تا '+(r.end?new Date(r.end).toLocaleDateString('fa-IR'):'—'):'نامحدود'}],
+['نمایش',function(r){return fa((ADS.stat()[r.id]||{}).imp||0)}],['کلیک',function(r){return fa((ADS.stat()[r.id]||{}).clk||0)}],
+['نرخ کلیک',function(r){var s=ADS.stat()[r.id]||{imp:0,clk:0};return s.imp?fa(Math.round(s.clk/s.imp*1000)/10)+'٪':'—'}],['وضعیت',function(r){return A.sb(SS,ADS.status(r))}]],
+acts:function(r){return[['ویرایش',function(r,d){dlg(r,d)}],[r.on?'توقف':'فعال‌سازی',function(r,d){ADS.set(ADS.get().map(function(x){return x.id===r.id?Object.assign({},x,{on:!x.on}):x}));A.toast(r.on?'تبلیغ متوقف شد.':'تبلیغ فعال شد.');d()}],
+['حذف',function(r,d){A.dlg('حذف تبلیغ','«'+A.esc(r.title)+'» حذف شود؟','حذف',function(){ADS.set(ADS.get().filter(function(x){return x.id!==r.id}));A.toast('تبلیغ حذف شد.');d()})}]]}});
+document.getElementById('na').onclick=function(){dlg({},draw)};
+</script></body></html>

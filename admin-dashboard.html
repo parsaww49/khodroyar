@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>داشبورد | پنل مدیریت خودرویار</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="m3.css"><link rel="stylesheet" href="admin.css"></head>
+<body data-title="داشبورد"><main class="a-main" id="main"></main><script src="shared.js"></script><script src="admin.js"></script><script>
+var m=document.getElementById('main'),rq=A.reqs(),ap=A.apts(),cn=A.cons(),ls=A.listings(),n=function(a,f){return a.filter(f).length};
+var st=[['درخواست فروش جدید',n(rq,function(r){return r.st==='new'}),'inbox','admin-sell-requests.html'],['نوبت در انتظار تأیید',n(ap,function(a){return a.st==='pend'}),'calendar','admin-appointments.html'],['آگهی منتشرشده',n(ls,function(l){return l.st==='pub'}),'sedan','admin-listings.html'],['مشاوره‌ی باز',n(cn,function(c){return c.st!=='done'}),'headset','admin-consultations.html']];
+st.push(['مقاله‌ی منتشرشده',n(ARTS.get(),function(a){return a.status==='pub'}),'doc','admin-articles.html'],['تبلیغ فعال',n(ADS.get(),function(a){return ADS.status(a)==='live'}),'tag','admin-ads.html']);
+m.innerHTML='<section class="a-stats">'+st.map(function(s){return'<a class="a-card stat" href="'+s[3]+'"><span class="ico">'+ic(s[2])+'</span><b>'+fa(s[1])+'</b><span class="mt">'+s[0]+'</span></a>'}).join('')+'</section>'+
+'<div class="a-two"><section class="a-card"><h2>بخش‌های مدیریت</h2><div class="a-sections">'+A.S.slice(1).map(function(s){return'<a class="a-sec" href="'+s[0]+'"><span class="ico">'+ic(s[2])+'</span>'+s[1]+'</a>'}).join('')+'</div></section>'+
+'<div class="a-stack"><section class="a-card"><h2>درخواست‌های ۷ روز اخیر</h2>'+A.bars(['ش','ی','د','س','چ','پ','ج'],[5,8,6,11,9,14,7])+'</section>'+
+'<section class="a-card"><h2>نوبت‌های پیش‌رو</h2>'+ap.filter(function(a){return a.st==='pend'||a.st==='ok'}).map(function(a){return'<div class="row"><div><b>'+a.cust+'</b><br><span class="mt">'+a.car+' · '+a.day+'، '+a.time+'</span></div>'+A.sb(A.AS,a.st)+'</div>'}).join('')+'</section></div></div>';
+</script></body></html>
